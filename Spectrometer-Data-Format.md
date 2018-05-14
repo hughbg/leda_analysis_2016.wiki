@@ -13,5 +13,5 @@ This code in 01_plot_waterfall.py is indicative of accessing the arrays in the d
     
     lst_stamps = T_ant['lst']          # LSTSs
 
-    flagged = T_ant["252A"]
+    flagged = T_ant["252A"]            # Antenna data
 ```
