@@ -1,0 +1,6 @@
+
+The spectrometer data is written into an H5 file every 15 seconds. The data is an array of channels for each antenna, and a timestamp and sequence id. During the 15 second time interval, 5 sky, 5 cold, and 5 hot data acquisitions are made, in that order (they are roughly 1s integrations because all 15 of these go to make up the 15s time interval, but there is switching overhead).  Label them sky1..5, cold1..5, hot1..5. Now sky1, cold1, hot1 are combined to give cal_sky1 using this formula:
+```
+cal_sky = (1.0 * sky - cold) / (1.0 * hot - cold)
+```
+sky2, cold2, hot2 are combined in the same way, and so on, so you get cal_sky1..5. These 5 cal_sky1..5 are added together and divided by 4 (we were worried about mixing between states, so the first integration is ignored. The code should average between [1:5] instead of [0:5]). This is done for every antenna. The result for each antenna is written to the h5 file. Thus there are 2 reduction steps performed on 15 1s integrations:  15 -> 5 (which merges sky, hot, cold),  5(4)->1 which merges those by taking an average. There’ll be 5760 data dumps over time per day, and 2400 channels in each dump, so for an antenna the data array that goes into a waterfall plot is 5760x2400. Channels are separated by 24KHz. 
