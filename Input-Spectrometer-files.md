@@ -4,4 +4,4 @@ However the Python scripts always us data that has been processed through the ca
 
 * The calibrated temperature data for each antenna, 252A, etc. The data is in a 2-D area indexed by time and frequency. 
 * Two 1-D time arrays, the same length as the first dimension of the 2-D array. There is an array of LSTS and one of UTCs.
-* A 1-Darray of frequencies, of the same length as the second dimension of the 2-D array.
+* A 1-D array of frequencies, of the same length as the second dimension of the 2-D array.
