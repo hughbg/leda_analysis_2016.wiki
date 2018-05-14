@@ -1,5 +1,5 @@
 
-The spectrometer data is written into an H5 file every 15 seconds. The data is an array of channels for each antenna, and a timestamp and sequence id. During the 15 second time interval, 5 sky, 5 cold, and 5 hot data acquisitions are made, in that order (they are roughly 1s integrations because all 15 of these go to make up the 15s time interval, but there is switching overhead).  Label them sky1..5, cold1..5, hot1..5. Now sky1, cold1, hot1 are combined to give cal_sky1 using this formula:
+The spectrometer data is written from the telescope into an H5 file every 15 seconds. The data is an array of channels for each antenna, and a timestamp and sequence id. During the 15 second time interval, 5 sky, 5 cold, and 5 hot data acquisitions are made, in that order (they are roughly 1s integrations because all 15 of these go to make up the 15s time interval, but there is switching overhead).  Label them sky1..5, cold1..5, hot1..5. Now sky1, cold1, hot1 are combined to give cal_sky1 using this formula:
 ```
 cal_sky = (1.0 * sky - cold) / (1.0 * hot - cold)
 ```
