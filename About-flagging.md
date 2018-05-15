@@ -1,4 +1,4 @@
-The flagging code is in leda_cal/dpflgr.py. Parameters relevant to flagging are in leda_cal/params.py.
+The flagging code is in leda_cal/dpflgr.py. The entry point is rfi_flag(). Parameters relevant to flagging are in leda_cal/params.py.
 
 Flagging has three stages:
 
