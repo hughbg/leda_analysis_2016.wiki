@@ -15,3 +15,5 @@ This code in 01_plot_waterfall.py is indicative of accessing the arrays in the d
 
     data = T_ant["252A"]            # Antenna data
 ```
+
+Something IMPORTANT to note about the H5 files: they may contain discontinuities in time. This means some scripts may not work the way you think, if there is a jump in the data over time. 
