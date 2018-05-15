@@ -1,6 +1,6 @@
 The idea is to attach an uncertainty to each data item which then propagates through the analysis. There are a few issues with this.
 
-What data item? It would be good to attach an uncertainty to each value in the outrigger H5 file - uncalibrated data. However It could be attached to the raw data that is captured from the ROACHs before calculation of H5 data. It could be the data after calibration and flagging, when data is turned into temperature.
+What data item? It would be good to attach an uncertainty to each value in the outrigger H5 file - uncalibrated data. However It could be attached to the raw data that is captured from the ROACHs before calculation of H5 data. It could be the attached after calibration and flagging, when data is turned into temperature.
 
 How is the uncertainty to be calculated? There are basically two ways:
 * From physical considerations. For example, using the radiometer equation. And/Or from properties of the measurement chain that supply the H5 data.
