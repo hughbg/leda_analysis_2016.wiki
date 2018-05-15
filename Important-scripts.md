@@ -3,7 +3,7 @@ The scripts that are numbered 01, 02 etc. are meant to be run approximately in o
 ./01_plot_waterfall.py outriggers_2018-05-13_17H24M50S.h5 --all_lsts -no_show -dump
 ```
 
-## 01_plot_waterfall.py
+### 01_plot_waterfall.py
 
 This has been the workhorse so far. Initially it was designed to show plots of the 2-D timexfrequency temperature data for a few antennas in an H5 file. It was expanded to provide these functions, which are switched on using command line options:
 
