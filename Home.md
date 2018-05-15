@@ -1,4 +1,4 @@
-Welcome to the leda_analysis_2016 wiki!
+### Welcome to the leda_analysis_2016 wiki!
 
 * [[Installation]]
 * [[Spectrometer Data collection]]
