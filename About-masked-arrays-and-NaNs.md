@@ -5,4 +5,4 @@ After flagging, the data is returned as a masked array. Care has to be taken whe
 * Masked values are not necessarily NaNs, in fact most of them will be the original data values
 * Masked array routines like numpy.ma.mean() will ignore masked values, but if the data contains NaNs that are not masked, then you will get NaN.
 * Standard routines like numpy.mean() might also ignore masked values (so why is there numpy.ma.mean?). You'll need to check to be sure.
-* Be carful when checking for NaN because there is Python NaN and numpy Nan. np.isnan() which check for both, but "val = np.nan" will only find numpy nan.
+* Be carful when checking for NaN because there is Python NaN and numpy NaN. np.isnan() which check for both, but "val = np.NaN" will only find numpy nan.
