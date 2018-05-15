@@ -17,3 +17,7 @@ The plots shown by this script can be deceptive because they are low resolution.
 ## plot_ds9.py
 
 This is the preferred script for viewing data at high resolution. It is run in a similar way to 01_plot_waterfall.py, but the data is put into a FITS file, and DS9 is run to display the FITS file. This gives a lot of functionality, through DS9, to view the data. It is good for examining the effects of flagging at high resolution. FITS/DS9 was chosen because the WCS co-ordinates can be co-opted to be time (LST) x frequency (MHz) co-ordinates, so you can pinpoint locations in the data by time and frequency.
+
+## bin_average.py
+
+This is used to average and bin the data over time. For example, the data can be averaged over 1 hour time bins. It reads data from the Hickle file created by 01_plot_waterfall.py, so the data is calibrated and can be flagged. Averaging over fixed time bins at certain times allows spectra to be generated from each day's data, and compared from one day to the next.
