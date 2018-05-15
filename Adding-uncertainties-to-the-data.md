@@ -9,3 +9,7 @@ How is the uncertainty to be calculated? There are basically two ways:
 How is the uncertainty to be propagated? Since we are using Python, there is an `uncertainties` package in Python that attaches an uncertainty to each data value, and then propagates through Python code as values are manipulated. However, there are two issues with this:
 * It makes the code run very slowly as there is extra effort required to deal with the uncertainties attached to every value
 * It is not certain that all the manipulations that are done on the data will handle the uncertainties. For example, given an array of floats where every value has an attached uncertainty, will all numpy and scipy routines deal with that correctly? Will they crash? Will they not crash but supply an incorrect answer?
+
+So far, our solution is: after calibration and flagging, whereby we have data as temperature in a large 2-D array indexed by time x frequency, flatten each channel and calculate the RMS in that channel. That becomes the uncertainty for every values in the channel, and the RMS values are dumped into a hickle file by `01_plot_waterfall.py` if the --dump option is used. The channel RMS values are generated in the routine `add_uncertainties` in `leda_cal/useful.py`. 
+
+Channel RMS values can be converted into uncertainties of the type implemented by the `uncertainties` package, and there is some example code to do this in script `hkl_report.py`. However, these uncertainties are not currently used. 
