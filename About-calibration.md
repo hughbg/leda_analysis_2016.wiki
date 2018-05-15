@@ -1,4 +1,4 @@
-The calibration code is in leda_cal/leda_cal.py. It uses several calibration files that are generated from data taken from the telescope. Those files are:
+The calibration code is in leda_cal/leda_cal.py. The entry point is apply_calibration(). It uses several calibration files that are generated from data taken from the telescope. Those files are:
 ```
     vna_cal    = hkl.load('cal_data/vna_calibration.hkl')
     switch_s21 = hkl.load("cal_data/switch_s21.hkl")
