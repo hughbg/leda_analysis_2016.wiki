@@ -40,7 +40,7 @@ Options:
 
 ## bin_average.py
 
-Generates averaged data for HiBayes. It is possible to average over fixed length time bins, and the program averages over 1MHz bins in frequency (which is set by HiBayes). 
+Generates averaged data for HiBayes. It is possible to average over fixed length time bins, and the program averages over 1MHz bins in frequency (which is set by HiBayes). For an antenna, you can generate many spectra for different times of the original observation. All of these go in the output file.
 
 The input data is from the Hickle file created by 01_plot_waterfall.py, so the data is calibrated and can (should) be flagged. The program is run like:
 ```
@@ -51,6 +51,8 @@ Usage: bin_average.py hkl_file  antenna  LST_start av_length
 	av_length:	time in hours to bin by, e.g. 1
 ```
 The output is a Hickle file created in the dav/ directory. The contents of the file can be listed using the script dav/hkl_report.py.
+
+This script also attempts to calculate the spectral index for each spectrum. It ignores frequencies less than ~50MHz. The spectral index is found by curve fitting. The value goes into the output hickle file. The Bayesian analysis also generates a spectral index.
 
 ## dav/to_hibayes.py
 
