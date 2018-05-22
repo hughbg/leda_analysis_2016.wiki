@@ -37,6 +37,30 @@ This has been the workhorse so far. Initially it was designed to show plots of t
 
 The plots shown by this script can be deceptive because they are low resolution. They only give an idea of what the data is like. RFI can easily be hidden in the low resolution plots.
 
+
+Full usage:
+```
+Usage: 01_plot_waterfall.py [opts] filename_of_hdf5_observation
+
+ # 01_plot_waterfall.py  Plot data as calibrated waterfall plot.
+
+Options:
+  -h, --help  show this help message and exit
+  --flatten   Apply a crude bandpass derived from the data. Default: False
+  --flag      Apply flagging. Default: False
+  --merge     Merge all flags. Default: False
+  --all_lsts  Include all LSTs, not just when Galaxy and Sun are down. A
+              day/night stripe is printed on the right. Default: False.
+  --median    Use a median filter in the sum threshold flagging. Overrides
+              setting in params. Default: False.
+  --dump      Dump the data to a hickle file, with filename the same as the h5
+              but hkl extension. Default: False.
+  --save      Save the plot to an image file, with filename the same as the h5
+              but png extension. Default: False.
+  --no_show   Don't display the plot on screen. Useful for batch runs.
+              Default: False.
+```
+
 ## plot_ds9.py
 
 This is the preferred script for viewing data at high resolution. It is run in a similar way to 01_plot_waterfall.py, but the data is put into a FITS file, and DS9 is run to display the FITS file. This gives a lot of functionality, through DS9, to view the data. It is good for examining the effects of flagging at high resolution. FITS/DS9 was chosen because the WCS co-ordinates can be co-opted to be time (LST) x frequency (MHz) co-ordinates, so you can pinpoint locations in the data by time and frequency.
