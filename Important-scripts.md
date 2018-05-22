@@ -40,7 +40,7 @@ Options:
 
 ## bin_average.py
 
-Generates averaged data for HiBayes. It is possible to average over fixed length time bins, and the program averages over 1MHz bins in frequency (which is set by HiBayes). For an antenna, you can generate many spectra for different times of the original observation. All of these go in the output file.
+Generates averaged data for HiBayes. Based on some functionality of 14_output_to_hibayes.py but enhances the data analysis and data formats. It is possible to average over fixed length time bins, and the program averages over 1MHz bins in frequency (which is set by HiBayes). For an antenna, you can generate many spectra for different times of the original observation. All of these go in the output file.
 
 The input data is from the Hickle file created by 01_plot_waterfall.py, so the data is calibrated and can (should) be flagged. The program is run like:
 ```
@@ -50,24 +50,26 @@ Usage: bin_average.py hkl_file  antenna  LST_start av_length
 	LST_start:	an LST that exists in the data
 	av_length:	time in hours to bin by, e.g. 1
 ```
-The output is a Hickle file created in the dav/ directory. The contents of the file can be listed using the script dav/hkl_report.py.
+The output is a Hickle file created in the dav/ directory. The contents of the file can be listed using the script dav/hkl_report.py. 
 
 This script also attempts to calculate the spectral index for each spectrum. It ignores frequencies less than ~50MHz. The spectral index is found by curve fitting. The value goes into the output hickle file. The Bayesian analysis also generates a spectral index.
 
+
+There are a couple of issues surrounding the averaging:
+
+* The averaging of the data by time and frequency assumes that all bad data points have been masked, and these are ignored when averaging. However this means that each data point in the final spectrum was generated from a different number of original data points, because the masking varies. 
+* The calculation of the uncertainty is made after averaging frequency channels. This may not be the best way. Each output frequency channel is a combination of 42 observing channels, because 42 channels get combined to make 1MHz. Should the uncertainty be calculated on each of the 42 channels. and then combined, OR should the 42 channels be combined, and the uncertainty calculated from the output.
+
+
 ## dav/to_hibayes.py
 
-This takes the output of `bin_average.py` and generates three files used as input to HiBayes:
+This takes the output of `bin_average.py` and for a single antenna and time bin, generates three files used as input to HiBayes:
 * spectrum.dat. This is a 1-D array of data that has has been averaged over some time interval, and has been scrunched into 1MHz bins by frequency. The array is indexed by frequency and each value is a temperature.
 * spectrum_errs.dat. This is a 1-D array of the same length as the spectrum. It contains the uncertainty for each frequency. The uncertainty is the standard deviation of data over time for each frequency. The data is flattened before the std is calculated.
 * frequencies.dat. A list of the frequencies.
 
 The files are all the same length and frequencies below ~50MHz are ignored. This restriction may not be necessary but HiBayes test files only use frequencies above 50MHz.
 
-
-There are a couple of issues:
-
-* The averaging of the data by time and frequency assumes that all bad data points have been masked, and these are ignored when averaging. However this means that each data point in the final spectrum was generated from a different number of original data points, because the masking varies. 
-* The calculation of the uncertainty is made after averaging frequency channels. This may not be the best way. Each output frequency channel is a combination of 42 observing channels, because 42 channels get combined to make 1MHz. Should the uncertainty be calculated on each of the 42 channels. and then combined, OR should the 42 channels be combined, and the uncertainty calculated from the output.
 
 Run like:
 ```
@@ -76,4 +78,3 @@ Usage: to_hibayes.py  hkl_file  which_ant which_bin
 	which_ant:	like 252A
 	which_bin:	one of the numbered time bins in the file
 ```
-
