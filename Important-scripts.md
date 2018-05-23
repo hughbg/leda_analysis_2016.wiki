@@ -96,6 +96,8 @@ This takes the output of `bin_average.py` and for a single antenna and time bin,
 
 The files are all the same length and frequencies below ~50MHz are ignored. This restriction may not be necessary but HiBayes test files only use frequencies above 50MHz.
 
+Also, frequencies where the data is 0 are ignored. These cause problems for HiBayes.
+
 
 Run like:
 ```
