@@ -8,3 +8,4 @@
 * [[About masked arrays and NaNs]]
 * [[Important scripts]]
 * [[Adding uncertainties to the data]]
+* [[HiBayes]]
