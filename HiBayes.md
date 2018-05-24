@@ -1,0 +1,1 @@
+Install PyMultiNest from <a href=http://johannesbuchner.github.io/PyMultiNest/install.html#installing-the-python-module>here</a>.
