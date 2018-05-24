@@ -1,4 +1,4 @@
-Install PyMultiNest from <a href=http://johannesbuchner.github.io/PyMultiNest/install.html#installing-the-python-module>here</a>. It also includes instructions on MultiNest, don't install from the MultiNest sire.
+Install PyMultiNest from <a href=http://johannesbuchner.github.io/PyMultiNest/install.html#installing-the-python-module>here</a>. It also includes instructions on MultiNest, don't install from the MultiNest site.
 
 The <a href="https://drive.google.com/open?id=1bKU7ugo_tE_qNfLDC5P2JGUtOzqxxgej">Bayesian code</a> comes from Gianni. There are links to documentation for SKA-SA HiBayes on their Github. What it does for LEDA is described <a href=https://arxiv.org/pdf/1606.06006.pdf>here</a>.
 
