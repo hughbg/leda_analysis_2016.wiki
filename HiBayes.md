@@ -1,6 +1,6 @@
-Install PyMultiNest from <a href=http://johannesbuchner.github.io/PyMultiNest/install.html#installing-the-python-module>here</a>. It also includes instructions on MultiNest.
+Install PyMultiNest from <a href=http://johannesbuchner.github.io/PyMultiNest/install.html#installing-the-python-module>here</a>. It also includes instructions on MultiNest, don't install from the MultiNest sire.
 
-The Bayesian code comes from Gianni. What it does is described <a href=https://arxiv.org/pdf/1606.06006.pdf>here</a>.
+The Bayesian code comes from Gianni. There are links to documentation for SKA-SA HiBayes on their Github. What it does for LEDA is described <a href=https://arxiv.org/pdf/1606.06006.pdf>here</a>.
 
 It needs 3 files generated from to_hibayes.py and preceding scripts. The files are frequencies.dat  spectrum.dat  spectrum_errs.dat. They contain a spectrum which is Temperature vs Frequency, for 1 antenna/polarization. The spectrum_err.dat contains uncertainties which are currently the RMS in the channel.
 
