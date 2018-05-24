@@ -15,7 +15,7 @@ ledaSpec = "/home/hgarsden/leda_analysis_2016/dav/spectrum.dat"
 spectrum_errors = "/home/hgarsden/leda_analysis_2016/dav/spectrum_errs.dat"
 ```
 
-HiLEDA Bayes gets run as
+Hi/LEDABayes gets run as
 ```
 mpirun -np 8 ./ledabayes.py settings.py
 ```
