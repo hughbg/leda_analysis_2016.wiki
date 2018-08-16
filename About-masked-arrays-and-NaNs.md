@@ -1,4 +1,4 @@
-After flagging, the data is returned as a masked array. Care has to be taken when arrays of data are being processed. Note the following:
+After flagging, the data is returned as a masked array. Care has to be taken when arrays of masked data are being processed. Note the following:
 
 * NaNs may be in the data right from the beginning, i.e. out of the H5 file
 * NaNs are not necessarily masked by flagging and calibration.
