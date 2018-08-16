@@ -1,6 +1,6 @@
 ## New calibration data
 
-Creating via_calibrationn.hkl.
+Creating vna_calibration.hkl.
 
 The data files being used as input for updated calibration are: 
 * LNA with cable de-embedded: `lna.s11.18may/leda.lna.s11.cable.de-embedded.18aug09.xlsx`. Contains S2P-like data for all antennas, i.e. dB and angle, all in a single file
