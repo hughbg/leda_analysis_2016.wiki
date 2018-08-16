@@ -8,7 +8,7 @@ The data files being used as input for updated calibration are:
 
 In both cases, there is a file `convert.py` in the relevant directory that creates S2P files that can be loaded into the script `create_hdf_data.py`. The `convert.py` has no arguments, it is hardwired with the file paths. An S2P file is created for each antenna in the relevant directory. You can see what those S2P files are called by looking at the `create_hdf_data.py` script in the ANT+LNA section, or look in the directories. The ANT+LNA section can switch between the old and new data.
 
-To create the new data: In each of the two directories mentioned above, run `python convert.py`. Then in the top level directory run `python create_hdf_data.py`.
+To create the new data: In each of the two directories containing new data files mentioned above, run `python convert.py`. Then in the top level directory run `python create_hdf_data.py`.
 
 ### Noise wave
 
