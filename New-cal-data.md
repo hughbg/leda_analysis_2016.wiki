@@ -4,4 +4,4 @@ The data files being used are
 * LNA with cable de-embedded: `lna.s11.18may/leda.lna.s11.cable.de-embedded.18aug09.xlsx`. Contains S2P-like data for all antennas, i.e. dB and angle.
 * BALUN: `balun.18may/fialkov.de-embed.baluns.Using.Lab.Measued.Cables.18aug01/Zres*.txt`. Contains impedance data.
 
-In both cases, there is a file `convert.py` in the relevant directory that creates S2P files that can be loaded into the script `create_hdf_data.py`. An S2P file is created for each antenna. You can see what those files are by looking at the `create_hdf_data.py` script in the ANT+LNA section.
+In both cases, there is a file `convert.py` in the relevant directory that creates S2P files that can be loaded into the script `create_hdf_data.py`. The `convert.py` has no arguments. An S2P file is created for each antenna. You can see what those S2P files are by looking at the `create_hdf_data.py` script in the ANT+LNA section.
