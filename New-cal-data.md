@@ -1,9 +1,9 @@
 ## New calibration data
 
-New calibration files are generated using the leda_cal2 repository. Run the 00 and 01 scripts, the latter of which generates cal_data_*fit.hkl files, which need to be placed in the leda_analysis_2016/cal_data directory. They have been placed in the repository so do not need to be regenerated.
+New calibration data is in the cal_data directory. It is generated using the <a href=https://github.com/hughbg/leda_cal2>leda_cal2</a> repository. Run the 00 and 01 scripts in leda_cal2, the latter of which generates cal_data_*fit.hkl files, which need to be placed in the leda_analysis_2016/cal_data directory. They don't need to be regenerated unless the raw VNA etc. files change.
 
 The plot_waterfall and plot_ds9 scripts have an option "--new_cal" that will invoked the new calibration method (called "the 2018" method).
 
-There is a new routine "apply_new_calibration" implemented in the leda_cal.py file.
+There is a new routine "apply_new_calibration" implemented in the leda_cal.py file. What this is doing needs to be checked and tested based on how calibration operates in the leda_cal2 directory.
 
 WARNING: there is no calibration data for 252B so 252B data will be zeroed.
