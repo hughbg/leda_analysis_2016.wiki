@@ -4,6 +4,6 @@ New calibration data is in the cal_data directory. It is generated using the <a 
 
 The plot_waterfall and plot_ds9 scripts have an option "--new_cal" that will invoke the new calibration method (called "the 2018" method). These are the only scripts that have the new calibration.
 
-There is a new routine "apply_new_calibration" implemented in the `leda_cal.py` file. What this is doing needs to be checked and tested based on how calibration operates in the `leda_cal2/02_compare_antennas.py` script.  It seems easy to implement the new calibration by copying code in the `load_data_25*` functions, which call the calibrate() function, which can also be copied over in leda_analysis_2016. 
+There is a new routine "apply_new_calibration" implemented in the `leda_cal.py` file. What this is doing needs to be checked and tested based on how calibration operates in the `leda_cal2/02_compare_antennas.py` script.  It seems easy to implement the new calibration by copying code in the `load_data_25*` functions, which call the `calibrate` function, all of which can be copied over into `leda_analysis_2016/leda_cal.py`. 
 
 WARNING: there is no calibration data for 252B so 252B data will be zeroed.
