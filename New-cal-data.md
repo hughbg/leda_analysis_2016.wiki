@@ -5,3 +5,5 @@ New calibration files are generated using the leda_cal2 repository. Run the 00 a
 The plot_waterfall and plot_ds9 scripts have an option "--new_cal" that will invoked the new calibration method (called "the 2018" method).
 
 There is a new routine "apply_new_calibration" implemented in the leda_cal.py file.
+
+WARNING: there is no calibration data for 252B so it will be zeroed.
