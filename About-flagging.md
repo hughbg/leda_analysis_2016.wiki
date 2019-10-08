@@ -1,4 +1,4 @@
-The flagging code is in leda_cal/dpflgr.py. The entry point is rfi_flag(). Parameters relevant to flagging are in leda_cal/params.py. Flagging has 4 stages, and the first 3 are applied to the data when flagging is turned on. The 4th is applied to the data when spectra are loaded using the Spectra class in spectra.py.
+The main flagging code is in leda_cal/dpflgr.py. The entry point is rfi_flag(). Parameters relevant to flagging are in leda_cal/params.py. Flagging has 4 stages, and the first 3 are applied to the data when flagging is turned on by one of the Python scripts that display or dump hickle data. The 4th is applied to the data when spectra are loaded using the Spectra class in spectra.py.
 
 The data that is processed from an h5 file can have flags from steps 1-3 applied to it (using a Python mask) and then either displayed or saved to a Hickle file. If you use data from the Hickle file, you must ensure that the flagging is honored, this may not *automatically* be done unless you are using Python code and it treats masked values correctly.
 
